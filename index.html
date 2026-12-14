@@ -1303,7 +1303,14 @@
     const defaultArtworkCanvas = document.getElementById('defaultArtworkCanvas');
     const modalArtworkContainer = document.getElementById('modalArtworkContainer');
 
-    let customImageDataUrl = null;
+    let customImageDataUrl = './7B8A1E53-7DB6-428D-AEDA-861A28D8FB75.jpeg';
+      defaultArtworkCanvas.style.display = 'none';
+      const initialImg = document.createElement('img');
+      initialImg.src = customImageDataUrl;
+      initialImg.alt = '사랑이라는 감정을 나타낸 그림';
+      initialImg.className = 'uploaded-artwork';
+      mainArtworkFrame.insertBefore(initialImg, mainArtworkFrame.firstChild);
+      syncModalArtwork();
 
     function syncModalArtwork() {
       modalArtworkContainer.innerHTML = '';
