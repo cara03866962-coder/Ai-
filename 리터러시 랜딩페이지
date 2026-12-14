@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAE IAN | 채이안 포트폴리오</title>
+  
+  <!-- Fonts: Pretendard (Korean Sans) & Plus Jakarta Sans (English Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+
+  <style>
+    :root {
+      /* Pastel Sensory Palette */
+      --pink: #FADADD;
+      --pink-deep: #F2B5C4;
+      --lavender: #E6E0F8;
+      --cream: #FFF6D6;
+      --sky: #D8EEFA;
+
+      /* Neutral Surfaces & Text */
+      --bg-base: #FCFAFD;
+      --surface-glass: rgba(255, 255, 255, 0.68);
+      --surface-glass-strong: rgba(255, 255, 255, 0.86);
+      --border-glass: rgba(255, 255, 255, 0.85);
+      --text-primary: #27232F;
+      --text-secondary: #5B5468;
+      --text-muted: #8B839A;
+      
+      /* Shadows & Radii */
+      --shadow-soft: 0 20px 50px rgba(154, 134, 178, 0.12);
+      --shadow-hover: 0 28px 60px rgba(154, 134, 178, 0.2);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-pill: 999px;
+
+      /* Transitions */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Pretendard Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      line-height: 1.68;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Pastel Gradient Canvas */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FFF8FA 0%, #F7F4FC 45%, #F2F9FD 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.72;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .orb-pink {
+      width: 52vw;
+      height: 52vw;
+      max-width: 680px;
+      max-height: 680px;
+      background: radial-gradient(circle, var(--pink) 0%, rgba(250, 218, 221, 0) 70%);
+      top: -12%;
+      left: -8%;
+    }
+
+    .orb-lavender {
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      background: radial-gradient(circle, var(--lavender) 0%, rgba(230, 224, 248, 0) 70%);
+      top: 18%;
+      right: -10%;
+      animation-delay: -5s;
+    }
+
+    .orb-cream {
+      width: 45vw;
+      height: 45vw;
+      max-width: 560px;
+      max-height: 560px;
+      background: radial-gradient(circle, var(--cream) 0%, rgba(255, 246, 214, 0) 70%);
+      bottom: 8%;
+      left: 12%;
+      animation-delay: -9s;
+    }
+
+    .orb-sky {
+      width: 44vw;
+      height: 44vw;
+      max-width: 540px;
+      max-height: 540px;
+      background: radial-gradient(circle, var(--sky) 0%, rgba(216, 238, 250, 0) 70%);
+      bottom: -14%;
+      right: 10%;
+      animation-delay: -13s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -25px) scale(1.06); }
+      100% { transform: translate(-20px, 20px) scale(0.96); }
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 20px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+
+    .nav-bar {
+      max-width: 1072px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 10px 30px rgba(130, 114, 156, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: auto;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F4A8BC, #B9ACEB, #A9D8F5);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #F2A6B8, #B8A9EC, #9FD3F2);
+      transition: width 0.3s var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Section Base */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 18px;
+      height: 1.5px;
+      background: linear-gradient(90deg, #E89FB5, #B5A7E8);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 40px;
+      color: var(--text-primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding-top: 140px;
+      padding-bottom: 80px;
+    }
+
+    .hero-inner {
+      max-width: 820px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border-glass);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(160, 140, 185, 0.08);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+      word-break: keep-all;
+    }
+
+    .hero-title .accent-text {
+      background: linear-gradient(120deg, #D96B8C 0%, #8C77D6 52%, #59A5D8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      color: var(--text-secondary);
+      font-weight: 400;
+      max-width: 620px;
+      margin-bottom: 36px;
+      word-break: keep-all;
+    }
+
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .keyword-tag {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      box-shadow: 0 6px 20px rgba(155, 138, 178, 0.08);
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), background 0.3s ease;
+    }
+
+    .keyword-tag:hover {
+      transform: translateY(-3px);
+      background: var(--surface-glass-strong);
+      box-shadow: 0 12px 26px rgba(155, 138, 178, 0.16);
+      color: var(--text-primary);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #F3B3C4 0%, #C8B9F2 55%, #B0DCF7 100%);
+      color: #2B2435;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 12px 28px rgba(180, 155, 212, 0.25);
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px rgba(180, 155, 212, 0.36);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--border-glass);
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-out), background 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: var(--surface-glass-strong);
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out), background 0.35s ease;
+    }
+
+    /* About Section */
+    .about-card {
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .about-name {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .about-name span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 8px;
+    }
+
+    .about-role {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #8A6CA8;
+      margin-bottom: 24px;
+    }
+
+    .about-bio {
+      font-size: 1.06rem;
+      line-height: 1.85;
+      color: var(--text-secondary);
+      word-break: keep-all;
+      margin-bottom: 32px;
+    }
+
+    .palette-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .palette-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-right: 4px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .swatch:hover {
+      transform: scale(1.18);
+    }
+
+    .about-visual {
+      position: relative;
+      aspect-ratio: 4 / 3.6;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, #FBE4E8 0%, #EAE3FA 45%, #FFF7DC 75%, #DCF0FC 100%);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .sensory-circle {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.92), rgba(247, 198, 212, 0.58) 45%, rgba(203, 189, 245, 0.65) 85%);
+      box-shadow: 0 20px 50px rgba(190, 160, 215, 0.35), inset 0 0 30px rgba(255,255,255,0.7);
+      animation: breathe 7s ease-in-out infinite;
+    }
+
+    .sensory-ring {
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.85);
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .about-visual-caption {
+      position: absolute;
+      bottom: 16px;
+      right: 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: rgba(65, 56, 82, 0.65);
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Works Section */
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .work-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .artwork-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: linear-gradient(135deg, #FCE0E6 0%, #E7DFFA 45%, #FFF4D6 75%, #D9EEFB 100%);
+      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.5);
+    }
+
+    .artwork-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .work-card:hover .artwork-frame img,
+    .work-card:hover .artwork-default-canvas {
+      transform: scale(1.03);
+    }
+
+    .artwork-default-canvas {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .artwork-upload-bar {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 3;
+      display: flex;
+      gap: 8px;
+    }
+
+    .upload-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .upload-pill-btn:hover {
+      transform: translateY(-2px);
+      background: #FFFFFF;
+    }
+
+    .work-category {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8A6CA8;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .work-title {
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .work-desc {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
+      word-break: keep-all;
+      margin-bottom: 24px;
+    }
+
+    .work-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(155, 138, 178, 0.14);
+    }
+
+    .detail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(190, 175, 215, 0.35);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.28s var(--ease-out);
+    }
+
+    .detail-btn:hover {
+      background: linear-gradient(135deg, #FADADD 0%, #E6E0F8 55%, #D8EEFA 100%);
+      transform: translateX(3px);
+      border-color: transparent;
+    }
+
+    /* Archive Slot Card */
+    .archive-card {
+      background: rgba(255, 255, 255, 0.52);
+      border: 1.5px dashed rgba(176, 160, 204, 0.55);
+    }
+
+    .archive-visual {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(250, 218, 221, 0.45), rgba(230, 224, 248, 0.5), rgba(255, 246, 214, 0.55), rgba(216, 238, 250, 0.5));
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      color: var(--text-muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .archive-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(160, 140, 190, 0.12);
+    }
+
+    .archive-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #B9A7EA;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    /* Contact Section */
+    .contact-card {
+      padding: 56px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-desc {
+      max-width: 520px;
+      margin: 0 auto 32px;
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      word-break: keep-all;
+    }
+
+    .email-copy-box {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 8px 8px 8px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 32px rgba(154, 134, 178, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .email-copy-box:focus-within {
+      box-shadow: 0 14px 36px rgba(154, 134, 178, 0.22);
+    }
+
+    .email-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', 'Pretendard Variable', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      outline: none;
+      min-width: 0;
+    }
+
+    .copy-btn {
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, #F4B6C6 0%, #C6B7F2 60%, #AEDCF6 100%);
+      color: #27232F;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.25s var(--ease-out), filter 0.25s ease;
+    }
+
+    .copy-btn:hover {
+      transform: scale(1.03);
+      filter: brightness(1.03);
+    }
+
+    .contact-helper {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 56px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-family: 'Plus Jakarta Sans', 'Pretendard Variable', sans-serif;
+    }
+
+    /* Modal Popup */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(39, 35, 47, 0.32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-out);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(24px);
+      border: 1px solid #FFFFFF;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 32px 80px rgba(45, 35, 65, 0.22);
+      padding: 36px;
+      position: relative;
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(160, 145, 185, 0.25);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: #FADADD;
+      transform: rotate(90deg);
+    }
+
+    .modal-artwork-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 16px 0 28px;
+      background: linear-gradient(135deg, #FCE0E6 0%, #E7DFFA 45%, #FFF4D6 75%, #D9EEFB 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-artwork-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFF9FB;
+    }
+
+    .modal-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(246, 242, 252, 0.7);
+    }
+
+    .meta-item-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-item-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: rgba(39, 35, 47, 0.9);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1200;
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .about-card,
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card {
+        padding: 32px 24px;
+        gap: 32px;
+      }
+
+      .contact-card {
+        padding: 40px 24px;
+      }
+
+      .modal-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        top: 12px;
+        padding: 0 16px;
+      }
+
+      .nav-bar {
+        padding: 12px 18px;
+      }
+
+      .nav-links {
+        gap: 18px;
+      }
+
+      .nav-links a {
+        font-size: 0.85rem;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        padding-top: 120px;
+      }
+
+      .email-copy-box {
+        flex-direction: column;
+        border-radius: 22px;
+        padding: 12px;
+        align-items: stretch;
+      }
+
+      .email-input {
+        text-align: center;
+        padding: 6px;
+      }
+
+      .copy-btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Pastel Gradient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-lavender"></div>
+    <div class="orb orb-cream"></div>
+    <div class="orb orb-sky"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="nav-bar" aria-label="주 내비게이션">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        CHAE IAN
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#works">Works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner reveal">
+          <div class="hero-eyebrow">SENSORY VISUAL ARCHIVE</div>
+          <h1 class="hero-title">
+            보이지 않는 감각을<br />
+            <span class="accent-text">색채와 장면</span>으로 번역하는<br />
+            크리에이터, 채이안입니다.
+          </h1>
+          <p class="hero-subtitle">
+            추상적인 감정이 지닌 미묘한 온도와 리듬을 포착해 시각적인 언어로 풀어냅니다.
+          </p>
+
+          <div class="keyword-list" aria-label="핵심 키워드">
+            <span class="keyword-tag">#감각시각화</span>
+            <span class="keyword-tag">#감정의온도</span>
+            <span class="keyword-tag">#이안의시선</span>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#works" class="btn-primary">
+              작업물 살펴보기
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#about" class="btn-secondary">소개 더 보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <span class="section-label reveal">About</span>
+        <h2 class="section-title reveal">감각의 결을 수집하는 시선</h2>
+
+        <div class="glass-card about-card reveal">
+          <div>
+            <h3 class="about-name">채이안 <span>Chae Ian</span></h3>
+            <p class="about-role">Visual Creator · Emotion &amp; Color Explorer</p>
+            <p class="about-bio">
+              추상적인 감정이 지닌 미묘한 온도와 리듬을 포착해 시각적인 언어로 풀어냅니다.
+              겹겹이 쌓인 감각의 순간들을 기록하며 나만의 작업 세계를 넓혀가고 있습니다.
+            </p>
+            <div class="palette-strip">
+              <span class="palette-label">Signature Mood</span>
+              <span class="swatch" style="background: #FADADD;" title="Soft Pink"></span>
+              <span class="swatch" style="background: #E6E0F8;" title="Lavender"></span>
+              <span class="swatch" style="background: #FFF6D6;" title="Cream Yellow"></span>
+              <span class="swatch" style="background: #D8EEFA;" title="Sky Blue"></span>
+            </div>
+          </div>
+
+          <div class="about-visual" aria-hidden="true">
+            <div class="sensory-ring"></div>
+            <div class="sensory-circle"></div>
+            <span class="about-visual-caption">TEMPERATURE OF EMOTION</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works Section -->
+    <section id="works">
+      <div class="container">
+        <span class="section-label reveal">Works</span>
+        <h2 class="section-title reveal">이번 학기 주요 작업물</h2>
+
+        <div class="works-grid">
+          <!-- Main Project Card 1 -->
+          <article class="glass-card work-card reveal">
+            <div>
+              <div class="artwork-frame" id="mainArtworkFrame">
+                <!-- Default generative watercolor SVG artwork (replaced automatically when user uploads image) -->
+                <div class="artwork-default-canvas" id="defaultArtworkCanvas">
+                  <svg viewBox="0 0 800 550" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="lovePink" cx="35%" cy="42%" r="48%">
+                        <stop offset="0%" stop-color="#F6A9BF" stop-opacity="0.9"/>
+                        <stop offset="60%" stop-color="#FADADD" stop-opacity="0.55"/>
+                        <stop offset="100%" stop-color="#FADADD" stop-opacity="0"/>
+                      </radialGradient>
+                      <radialGradient id="loveLav" cx="68%" cy="38%" r="46%">
+                        <stop offset="0%" stop-color="#C8B6F6" stop-opacity="0.85"/>
+                        <stop offset="65%" stop-color="#E6E0F8" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#E6E0F8" stop-opacity="0"/>
+                      </radialGradient>
+                      <radialGradient id="loveCream" cx="50%" cy="68%" r="45%">
+                        <stop offset="0%" stop-color="#FFE9A8" stop-opacity="0.88"/>
+                        <stop offset="65%" stop-color="#FFF6D6" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#FFF6D6" stop-opacity="0"/>
+                      </radialGradient>
+                      <radialGradient id="loveSky" cx="25%" cy="75%" r="42%">
+                        <stop offset="0%" stop-color="#AEE0FA" stop-opacity="0.72"/>
+                        <stop offset="100%" stop-color="#D8EEFA" stop-opacity="0"/>
+                      </radialGradient>
+                      <filter id="softBlur">
+                        <feGaussianBlur stdDeviation="24" />
+                      </filter>
+                    </defs>
+                    <rect width="800" height="550" fill="#FFF9FB"/>
+                    <g filter="url(#softBlur)">
+                      <circle cx="290" cy="240" r="210" fill="url(#lovePink)" />
+                      <circle cx="530" cy="220" r="200" fill="url(#loveLav)" />
+                      <circle cx="410" cy="360" r="190" fill="url(#loveCream)" />
+                      <circle cx="210" cy="400" r="170" fill="url(#loveSky)" />
+                    </g>
+                    <path d="M130,330 C250,210 380,390 520,250 C600,170 670,220 710,180" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M170,380 C300,290 420,420 570,300" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+
+                <!-- Hidden File Input + Upload Button -->
+                <input type="file" id="artworkFileInput" accept="image/*" hidden />
+                <div class="artwork-upload-bar">
+                  <button type="button" class="upload-pill-btn" id="uploadTriggerBtn" title="실제 그림 이미지로 교체하기">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    작품 이미지 교체
+                  </button>
+                </div>
+              </div>
+
+              <span class="work-category">Visual Art / Emotion Series</span>
+              <h3 class="work-title">사랑이라는 감정을 나타낸 그림</h3>
+              <p class="work-desc">
+                사랑이라는 추상적이고 복합적인 감정의 설렘, 따뜻함, 여운을 부드러운 색채와 흐름으로 시각화한 작품입니다.
+              </p>
+            </div>
+
+            <div class="work-actions">
+              <span style="font-size: 0.82rem; color: var(--text-muted);">2026 Emotion Study</span>
+              <button type="button" class="detail-btn" id="openWorkModalBtn">
+                작품 상세보기
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14L21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Sub Project Card 2 (Future Archive Slot) -->
+          <article class="glass-card work-card archive-card reveal">
+            <div>
+              <div class="archive-visual">
+                <div class="archive-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6CA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                </div>
+                <span style="font-size: 0.85rem; font-weight: 500;">Next Sensory Piece</span>
+              </div>
+
+              <span class="work-category">Archive / Upcoming</span>
+              <h3 class="work-title">감각의 기록 (Archive)</h3>
+              <p class="work-desc">
+                새로운 경험과 창작물이 쌓일 때마다 함께 자라나는 디지털 스케치북입니다.
+              </p>
+            </div>
+
+            <div class="work-actions">
+              <span class="archive-status">
+                <span class="pulse-dot"></span>
+                새로운 작업 기록 예정
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="glass-card contact-card reveal">
+          <span class="section-label">Contact</span>
+          <h2 class="section-title" style="margin-bottom: 14px;">작품과 협업에 대한 이야기를 기다립니다</h2>
+          <p class="contact-desc">
+            전시, 아트워크 협업 또는 작업에 대한 감상 등 가벼운 안부도 언제든 편하게 전해 주세요.
+          </p>
+
+          <div class="email-copy-box">
+            <input
+              type="email"
+              id="publicEmailInput"
+              class="email-input"
+              value="chaeian.studio@gmail.com"
+              aria-label="공개용 연락처 이메일 주소"
+            />
+            <button type="button" class="copy-btn" id="copyEmailBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              이메일 복사
+            </button>
+          </div>
+          <p class="contact-helper">위 입력란에서 이메일 주소를 수정하거나 바로 복사할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Chae Ian. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Work Detail Modal -->
+  <div class="modal-overlay" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="모달 닫기">×</button>
+      <span class="work-category">Visual Art / Emotion Series</span>
+      <h3 class="work-title" id="modalTitle" style="font-size: 1.7rem; margin-bottom: 8px;">사랑이라는 감정을 나타낸 그림</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Chae Ian · Sensory Visual Archive</p>
+
+      <div class="modal-artwork-wrap" id="modalArtworkContainer">
+        <!-- Cloned dynamically from main artwork frame -->
+      </div>
+
+      <p style="color: var(--text-secondary); font-size: 1.03rem; line-height: 1.82; word-break: keep-all;">
+        사랑이라는 추상적이고 복합적인 감정의 설렘, 따뜻함, 여운을 부드러운 색채와 흐름으로 시각화한 작품입니다.
+        단일한 형태로 규정짓기 어려운 감정의 결들을 소프트 핑크의 설렘, 크림 옐로우의 온기, 라벤더와 스카이 블루의 잔잔한 여운으로 겹겹이 쌓아 올렸습니다.
+      </p>
+
+      <div class="modal-meta">
+        <div>
+          <div class="meta-item-label">Series</div>
+          <div class="meta-item-value">Emotion Series 01</div>
+        </div>
+        <div>
+          <div class="meta-item-label">Category</div>
+          <div class="meta-item-value">Visual Art</div>
+        </div>
+        <div>
+          <div class="meta-item-label">Keywords</div>
+          <div class="meta-item-value">#감각시각화 #감정의온도</div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <button type="button" class="btn-secondary" id="modalUploadBtn">
+          새 작품 이미지 불러오기
+        </button>
+        <button type="button" class="btn-primary" id="modalDoneBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 1. Scroll Reveal Animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 2. Artwork Image Upload & Preview Replacement
+    const fileInput = document.getElementById('artworkFileInput');
+    const uploadTriggerBtn = document.getElementById('uploadTriggerBtn');
+    const modalUploadBtn = document.getElementById('modalUploadBtn');
+    const mainArtworkFrame = document.getElementById('mainArtworkFrame');
+    const defaultArtworkCanvas = document.getElementById('defaultArtworkCanvas');
+    const modalArtworkContainer = document.getElementById('modalArtworkContainer');
+
+    let customImageDataUrl = null;
+
+    function syncModalArtwork() {
+      modalArtworkContainer.innerHTML = '';
+      if (customImageDataUrl) {
+        const img = document.createElement('img');
+        img.src = customImageDataUrl;
+        img.alt = '사랑이라는 감정을 나타낸 그림';
+        modalArtworkContainer.appendChild(img);
+      } else {
+        const clone = defaultArtworkCanvas.cloneNode(true);
+        clone.removeAttribute('id');
+        modalArtworkContainer.appendChild(clone);
+      }
+    }
+
+    uploadTriggerBtn.addEventListener('click', () => fileInput.click());
+    modalUploadBtn.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        customImageDataUrl = event.target.result;
+
+        // Replace default artwork in main card
+        const existingImg = mainArtworkFrame.querySelector('img.uploaded-artwork');
+        if (existingImg) {
+          existingImg.src = customImageDataUrl;
+        } else {
+          defaultArtworkCanvas.style.display = 'none';
+          const img = document.createElement('img');
+          img.src = customImageDataUrl;
+          img.alt = '사랑이라는 감정을 나타낸 그림';
+          img.className = 'uploaded-artwork';
+          mainArtworkFrame.insertBefore(img, mainArtworkFrame.firstChild);
+        }
+
+        syncModalArtwork();
+        showToast('작품 이미지가 적용되었습니다.');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 3. Work Detail Modal
+    const workModal = document.getElementById('workModal');
+    const openWorkModalBtn = document.getElementById('openWorkModalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalDoneBtn = document.getElementById('modalDoneBtn');
+
+    function openModal() {
+      syncModalArtwork();
+      workModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      workModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    openWorkModalBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    modalDoneBtn.addEventListener('click', closeModal);
+
+    workModal.addEventListener('click', (e) => {
+      if (e.target === workModal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && workModal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+
+    // 4. Email Copy Feature & Toast
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const publicEmailInput = document.getElementById('publicEmailInput');
+    const toast = document.getElementById('toast');
+    let toastTimeout;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    copyEmailBtn.addEventListener('click', async () => {
+      const emailValue = publicEmailInput.value.trim();
+      if (!emailValue) {
+        showToast('이메일 주소를 입력해 주세요.');
+        publicEmailInput.focus();
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(emailValue);
+        showToast(`이메일 주소가 복사되었습니다: ${emailValue}`);
+      } catch (err) {
+        publicEmailInput.select();
+        document.execCommand('copy');
+        showToast(`이메일 주소가 복사되었습니다: ${emailValue}`);
+      }
+    });
+  </script>
+</body>
+</html>
